@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyderabad Architecture & Design Hub</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #f8f9fa;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #e9ecef;
+      --text-primary: #2c3e50;
+      --text-secondary: #495057;
+      --text-muted: #6c757d;
+      --border-color: #dee2e6;
+      --border-hover: #d4af37;
+      --accent-color: #d4af37;
+      --accent-hover: #b8941f;
+      --shadow-light: rgba(0,0,0,0.08);
+      --shadow-medium: rgba(0,0,0,0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #1a1a1a;
+      --bg-secondary: #2a2a2a;
+      --bg-tertiary: #333333;
+      --text-primary: #e8e8e8;
+      --text-secondary: #cccccc;
+      --text-muted: #b8b8b8;
+      --border-color: #404040;
+      --border-hover: #d4af37;
+      --accent-color: #d4af37;
+      --accent-hover: #b8941f;
+      --shadow-light: rgba(0,0,0,0.3);
+      --shadow-medium: rgba(0,0,0,0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-tertiary) 50%, var(--bg-primary) 100%);
+      min-height: 100vh;
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 50%, var(--bg-tertiary) 100%);
+      padding: 20px;
+      text-align: center;
+      color: var(--text-primary);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid var(--accent-color);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin: 0;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      display: inline;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      font-weight: 300;
+      margin: 0;
+      display: inline;
+      margin-left: 15px;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .main-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr 250px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--bg-secondary);
+      border-radius: 2px;
+      padding: 20px;
+      box-shadow: 0 2px 10px var(--shadow-light);
+      border-left: 3px solid var(--accent-color);
+      position: sticky;
+      top: 20px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    .center-content {
+      min-width: 0;
+    }
+
+    .controls {
+      background: var(--bg-secondary);
+      border-radius: 2px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 10px var(--shadow-light);
+      border-top: 3px solid var(--accent-color);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 250px;
+      padding: 15px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--border-hover);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    .filter-section {
+      margin-bottom: 20px;
+    }
+
+    .filter-title {
+      font-weight: 300;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .filter-title:hover {
+      color: var(--border-hover);
+    }
+
+    .filter-title::after {
+      content: '▼';
+      font-size: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .filter-title.collapsed::after {
+      transform: rotate(-90deg);
+    }
+
+    .chip-container.collapsed {
+      display: none;
+    }
+
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 400;
+      transition: all 0.3s ease;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .chip:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--border-hover);
+    }
+
+    .chip.selected {
+      background: var(--accent-color);
+      color: var(--bg-primary);
+      border-color: var(--accent-color);
+    }
+
+    .view-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      background: var(--accent-color);
+      color: var(--bg-primary);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-weight: 400;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .select-input {
+      padding: 10px 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stats {
+      text-align: center;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 1600px) {
+      .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border-radius: 2px;
+      padding: 25px;
+      box-shadow: 0 2px 10px var(--shadow-light);
+      transition: all 0.3s ease;
+      border-left: 3px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+
+
+    .card:hover {
+      border-left-color: var(--accent-color);
+      box-shadow: 0 4px 15px var(--shadow-medium);
+    }
+
+    .card.inactive-card {
+      opacity: 0.6;
+      border-left-color: var(--text-muted);
+    }
+
+    .card.inactive-card:hover {
+      opacity: 0.8;
+      border-left-color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-meta {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-specialty {
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    .tag {
+      background: var(--bg-primary);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--border-color);
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .visit-btn {
+      background: var(--accent-color);
+      color: var(--bg-primary);
+      padding: 8px 16px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 400;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .visit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .page-btn {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      padding: 10px 15px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+    }
+
+    .page-btn:hover, .page-btn.active {
+      background: var(--accent-color);
+      color: var(--bg-primary);
+      border-color: var(--accent-color);
+    }
+
+    .table-view {
+      background: var(--bg-secondary);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px var(--shadow-light);
+    }
+
+    .table-view table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-view th {
+      background: var(--bg-tertiary);
+      color: var(--accent-color);
+      padding: 15px;
+      text-align: left;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .table-view td {
+      padding: 15px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .table-view tr:hover {
+      background: var(--bg-tertiary);
+    }
+
+    /* Tablet/Small Laptop */
+    @media (max-width: 1400px) {
+      .main-layout {
+        grid-template-columns: 200px 1fr 200px;
+      }
+      .sidebar {
+        padding: 15px;
+      }
+    }
+
+    /* Large Tablet */
+    @media (max-width: 1200px) {
+      .main-layout {
+        grid-template-columns: 180px 1fr 180px;
+        gap: 15px;
+      }
+      .sidebar {
+        padding: 12px;
+      }
+      .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+    }
+
+    /* Small Tablet */
+    @media (max-width: 1024px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+      }
+      .chip-container {
+        max-height: 80px;
+      }
+      .container {
+        padding: 15px;
+      }
+    }
+
+    /* Mobile Landscape */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 15px 10px;
+      }
+      .hero h1 {
+        font-size: 1.4rem;
+      }
+      .hero p {
+        font-size: 0.8rem;
+        display: block;
+        margin-left: 0;
+        margin-top: 5px;
+      }
+      .container {
+        padding: 10px;
+      }
+      .controls {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 4px;
+        padding: 6px;
+        flex-wrap: wrap;
+      }
+      .search-bar {
+        display: flex;
+        flex-direction: row;
+        gap: 3px;
+        align-items: center;
+        flex: 1;
+        min-width: 200px;
+      }
+      .search-input {
+        flex: 1;
+        min-width: 120px;
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+      .btn {
+        padding: 4px 8px;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .view-controls {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 3px;
+        flex-wrap: nowrap;
+      }
+      .view-controls .stats {
+        margin-bottom: 0;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .view-controls > div:last-child {
+        display: flex;
+        flex-direction: row;
+        gap: 2px;
+      }
+      .select-input {
+        padding: 3px 4px;
+        font-size: 10px;
+        min-width: 50px;
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .card {
+        padding: 15px;
+      }
+      .mobile-filters {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+      .main-layout .sidebar {
+        display: none;
+      }
+      .sidebar {
+        padding: 12px;
+      }
+      .chip-container {
+        max-height: 60px;
+      }
+      .chip {
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+    }
+
+    /* Mobile Portrait */
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.2rem;
+      }
+      .hero p {
+        font-size: 0.7rem;
+      }
+      .container {
+        padding: 8px;
+      }
+      .controls {
+        padding: 4px;
+        gap: 2px;
+      }
+      .search-bar {
+        min-width: 180px;
+        gap: 2px;
+      }
+      .search-input {
+        min-width: 100px;
+        font-size: 10px;
+        padding: 4px 6px;
+      }
+      .btn {
+        padding: 3px 6px;
+        font-size: 9px;
+      }
+      .view-controls {
+        gap: 2px;
+      }
+      .view-controls .stats {
+        font-size: 9px;
+      }
+      .view-controls > div:last-child {
+        gap: 1px;
+      }
+      .select-input {
+        padding: 2px 4px;
+        font-size: 9px;
+        min-width: 45px;
+      }
+      .card {
+        padding: 12px;
+      }
+      .card h3 {
+        font-size: 1.2rem;
+      }
+      .sidebar {
+        padding: 12px;
+      }
+      .filter-title {
+        font-size: 12px;
+      }
+      .chip {
+        font-size: 11px;
+        padding: 5px 10px;
+      }
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px;
+      color: #b8b8b8;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #4ecdc4;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-content">
+      <h1>⬜ Architecture Directory</h1>
+      <p>Professional Network • Hyderabad</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="controls">
+      <div class="search-bar">
+        <input type="text" id="txtSearch" class="search-input" placeholder="🔍 Search firms, specialties, or areas...">
+        <button class="btn btn-secondary" id="btnClear">Clear All</button>
+        <button class="btn" id="btnExport">📊 Export CSV</button>
+        <button class="btn btn-secondary" id="themeToggle">🌙 Dark</button>
+      </div>
+
+
+
+      <div class="view-controls">
+        <div class="stats">
+          <span id="filteredCount">Loading...</span> of <span id="totalCount">0</span> firms
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+          <select id="viewMode" class="select-input">
+            <option value="cards">🎴 Card View</option>
+            <option value="list">📋 Table View</option>
+          </select>
+          <select id="sortBy" class="select-input">
+            <option value="firm_asc">A-Z Firm</option>
+            <option value="firm_desc">Z-A Firm</option>
+            <option value="area_asc">A-Z Area</option>
+            <option value="area_desc">Z-A Area</option>
+          </select>
+          <select id="perPage" class="select-input">
+            <option value="12">12 per page</option>
+            <option value="24">24 per page</option>
+            <option value="48">48 per page</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-filters" style="display: none;">
+      <div class="sidebar">
+        <div class="filter-title" id="mobileAreasTitle">📍 Areas</div>
+        <div id="mobileAreas" class="chip-container"></div>
+      </div>
+      <div class="sidebar">
+        <div class="filter-title" id="mobileSpecsTitle">🎨 Specialties</div>
+        <div id="mobileSpecialties" class="chip-container"></div>
+      </div>
+    </div>
+
+    <div class="main-layout">
+      <div class="sidebar">
+        <div class="filter-title" id="areasTitle">📍 Areas</div>
+        <div id="areas" class="chip-container"></div>
+      </div>
+
+      <div class="center-content">
+        <div id="results" class="card-grid"></div>
+        <div id="listViewWrapper" class="table-view" style="display:none;">
+          <table id="tableList">
+            <thead>
+              <tr>
+                <th>🏢 Firm</th>
+                <th>🎨 Specialty</th>
+                <th>📍 Area</th>
+                <th>🌐 Site</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="pager" class="pagination"></div>
+      </div>
+
+      <div class="sidebar">
+        <div class="filter-title" id="specsTitle">🎨 Specialties</div>
+        <div id="specialties" class="chip-container"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const apiURL = "https://script.google.com/macros/s/AKfycbzuz3PRPcdAh2GmRzfChO8g0Cof0PTF_ui0KlBoidOLp5FgPKMkm9YPs2YkpKTJTbca/exec?sheet=Sheet1"; // Replace with your Google Apps Script web app URL
+  let allData = [], filtered = [], currentPage = 1;
+
+  function el(id) { return document.getElementById(id); }
+  function uniq(arr) { return [...new Set(arr.filter(Boolean))]; }
+  function sanitize(text) { return (text || "").toString(); }
+
+  async function fetchData() {
+    el('results').innerHTML = '<div class="loading"><div class="spinner"></div>Loading architecture firms...</div>';
+    
+    try {
+      if (apiURL.includes("YOUR_GOOGLE_SHEET_WEBAPP_URL")) {
+        // Demo data - replace apiURL with your Google Apps Script URL to load real data
+        allData = [
+          {Firm: "Skyline Architects", Specialty: "Residential, Commercial", Area: "Banjara Hills", Website: "www.skylinearchitects.com", inActive: 1},
+          {Firm: "Modern Design Studio", Specialty: "Interior Design, Luxury Homes", Area: "Jubilee Hills", Website: "moderndesignstudio.in", inActive: 1},
+          {Firm: "Urban Planning Co.", Specialty: "Urban Design, Landscape", Area: "Gachibowli", Website: "https://urbanplanning.co.in", inActive: 1},
+          {Firm: "Heritage Architects", Specialty: "Restoration, Traditional", Area: "Old City", Website: "heritage-architects.in", inActive: 1},
+          {Firm: "Green Building Solutions", Specialty: "Sustainable Design, LEED", Area: "Kondapur", Website: "greenbuilding.co.in", inActive: 1},
+          {Firm: "Zen Architects", Specialty: "Minimalist Design, Apartments", Area: "Madhapur", Website: "zenarchitects.in", inActive: 1},
+          {Firm: "Royal Designers", Specialty: "Palace Restoration, Heritage", Area: "Charminar", Website: "royaldesigners.co.in", inActive: 1},
+          {Firm: "Tech Space Solutions", Specialty: "IT Offices, Corporate", Area: "Cyberabad", Website: "techspace.com", inActive: 1},
+          {Firm: "Smart Homes Ltd", Specialty: "Home Automation, Smart Design", Area: "Miyapur", Website: "smarthomes.co.in", inActive: 1},
+          {Firm: "Artisan Architects", Specialty: "Boutique Hotels, Restaurants", Area: "Begumpet", Website: "artisanarch.com", inActive: 1},
+          {Firm: "Future Living", Specialty: "Sustainable Homes, Solar", Area: "Uppal", Website: "futureliving.in", inActive: 1},
+          {Firm: "Metro Architects", Specialty: "High-rise, Commercial Towers", Area: "Financial District", Website: "metroarchitects.com", inActive: 1},
+          {Firm: "Boutique Interiors", Specialty: "Retail Design, Showrooms", Area: "Somajiguda", Website: "boutiqueinteriors.in", inActive: 1},
+          {Firm: "Eco Builders", Specialty: "Green Buildings, IGBC", Area: "Kukatpally", Website: "ecobuilders.co.in", inActive: 1},
+          {Firm: "Luxury Spaces", Specialty: "Premium Villas, Penthouses", Area: "Kokapet", Website: "luxuryspaces.com", inActive: 1},
+          {Firm: "Urban Edge", Specialty: "Mixed-use, Transit-oriented", Area: "Raidurg", Website: "urbanedje.in", inActive: 1},
+          {Firm: "Creative Spaces", Specialty: "Office Design, Retail", Area: "Hitech City", Website: "creativespaces.com", inActive: 0},
+          {Firm: "Elite Interiors", Specialty: "Luxury Interiors, Villas", Area: "Film Nagar", Website: "eliteinteriors.com", inActive: 0},
+          {Firm: "Garden City Planners", Specialty: "Landscape, Parks", Area: "Secunderabad", Website: "gardencity.in", inActive: 0},
+          {Firm: "Classic Constructions", Specialty: "Traditional Homes, Vastu", Area: "Ameerpet", Website: "classicconstructions.co.in", inActive: 0}
+        ];
+      } else {
+        const r = await fetch(apiURL, {cache: "no-store"});
+        const data = await r.json();
+        allData = data.map(d => ({
+          Firm: sanitize(d.Firm || d['Firm / Designer'] || ""),
+          Specialty: sanitize(d.Specialty || d['What They Do (Specialty)'] || ""),
+          Area: sanitize(d.Area || d['Area / Location'] || ""),
+          Website: sanitize(d.Website || d['Contact Notes'] || d['Website/Contact'] || d['Contact'] || ""),
+          inActive: parseInt(d.inActive || d['inActive'] || 1)
+        })).filter(i => i.Firm);
+      }
+      
+      el('totalCount').innerText = allData.length;
+      console.log('Loaded data:', allData.map(d => ({firm: d.Firm, active: d.inActive})));
+      resetFilters();
+    } catch(err) {
+      console.error(err);
+      el('results').innerHTML = `<div class="loading">❌ Failed to load data. Please check your connection.</div>`;
+    }
+  }
+
+  function resetFilters() {
+    currentPage = 1;
+    const areas = uniq(allData.flatMap(a => (a.Area||"").split(',').map(s=>s.trim()))).sort();
+    const specs = uniq(allData.flatMap(a => (a.Specialty||"").split(',').map(s=>s.trim()))).sort();
+
+    const areaBox = el('areas'); areaBox.innerHTML='';
+    areas.forEach(a => {
+      const btn = document.createElement('button');
+      btn.className='chip'; btn.innerText=a; btn.dataset.value=a;
+      btn.onclick = () => { btn.classList.toggle('selected'); applyFilters(); }
+      areaBox.appendChild(btn);
+    });
+
+    const specBox = el('specialties'); specBox.innerHTML='';
+    specs.forEach(s => {
+      const btn = document.createElement('button');
+      btn.className='chip'; btn.innerText=s; btn.dataset.value=s;
+      btn.onclick = () => { btn.classList.toggle('selected'); applyFilters(); }
+      specBox.appendChild(btn);
+    });
+
+    // Populate mobile filters
+    const mobileAreaBox = el('mobileAreas'); 
+    if(mobileAreaBox) {
+      mobileAreaBox.innerHTML='';
+      areas.forEach(a => {
+        const btn = document.createElement('button');
+        btn.className='chip'; btn.innerText=a; btn.dataset.value=a;
+        btn.onclick = () => { btn.classList.toggle('selected'); applyFilters(); }
+        mobileAreaBox.appendChild(btn);
+      });
+    }
+
+    const mobileSpecBox = el('mobileSpecialties');
+    if(mobileSpecBox) {
+      mobileSpecBox.innerHTML='';
+      specs.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className='chip'; btn.innerText=s; btn.dataset.value=s;
+        btn.onclick = () => { btn.classList.toggle('selected'); applyFilters(); }
+        mobileSpecBox.appendChild(btn);
+      });
+    }
+
+    el('txtSearch').value = '';
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const query = el('txtSearch').value.trim().toLowerCase();
+    const selectedAreas = [
+      ...el('areas').querySelectorAll('.chip.selected'),
+      ...(el('mobileAreas') ? el('mobileAreas').querySelectorAll('.chip.selected') : [])
+    ].map(n=>n.dataset.value);
+    const selectedSpecs = [
+      ...el('specialties').querySelectorAll('.chip.selected'),
+      ...(el('mobileSpecialties') ? el('mobileSpecialties').querySelectorAll('.chip.selected') : [])
+    ].map(n=>n.dataset.value);
+
+    filtered = allData.filter(item => {
+      const matchesQuery = !query || (item.Firm + ' ' + item.Specialty + ' ' + item.Area).toLowerCase().includes(query);
+      const matchesArea = selectedAreas.length === 0 || selectedAreas.some(a => (item.Area||"").toLowerCase().includes(a.toLowerCase()));
+      const matchesSpec = selectedSpecs.length === 0 || selectedSpecs.some(s => (item.Specialty||"").toLowerCase().includes(s.toLowerCase()));
+      return matchesQuery && matchesArea && matchesSpec;
+    });
+
+    el('filteredCount').innerText = filtered.length;
+    currentPage = 1;
+    render();
+  }
+
+  function render() {
+    const view = el('viewMode').value;
+    const perPage = parseInt(el('perPage').value,10) || 12;
+    const sort = el('sortBy').value;
+    
+    filtered.sort((a,b) => {
+      // First sort by active status (active firms first)
+      if (a.inActive !== b.inActive) {
+        return b.inActive - a.inActive; // 1 (active) comes before 0 (inactive)
+      }
+      // Then sort by selected criteria
+      if(sort === 'firm_asc') return a.Firm.localeCompare(b.Firm);
+      if(sort === 'firm_desc') return b.Firm.localeCompare(a.Firm);
+      if(sort === 'area_asc') return a.Area.localeCompare(b.Area);
+      if(sort === 'area_desc') return b.Area.localeCompare(a.Area);
+      return 0;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    if(currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * perPage;
+    const pageData = filtered.slice(start, start + perPage);
+
+    if(view === 'list') {
+      el('results').style.display = 'none';
+      el('listViewWrapper').style.display = 'block';
+      const tbody = document.querySelector('#tableList tbody');
+      tbody.innerHTML = pageData.map(d => `
+        <tr>
+          <td><strong>${escapeHtml(d.Firm)} ${d.inActive === 0 ? '<span style="color:var(--text-muted);font-size:0.8em">(Inactive)</span>' : ''}</strong></td>
+          <td>${escapeHtml(d.Specialty)}</td>
+          <td>${escapeHtml(d.Area)}</td>
+          <td>${formatUrl(d.Website) ? `<a href="${formatUrl(d.Website)}" target="_blank" class="visit-btn">Visit</a>` : ''}</td>
+        </tr>
+      `).join('');
+    } else {
+      el('listViewWrapper').style.display = 'none';
+      el('results').style.display = 'grid';
+      el('results').innerHTML = pageData.map(d => `
+        <div class="card ${d.inActive === 0 ? 'inactive-card' : ''}">
+          <h3>${escapeHtml(d.Firm)} ${d.inActive === 0 ? '<span style="color:var(--text-muted);font-size:0.8em;font-weight:400">(Inactive)</span>' : ''}</h3>
+          <div class="card-meta">📍 ${escapeHtml(d.Area)}</div>
+          <div class="card-specialty">${escapeHtml(d.Specialty)}</div>
+          <div class="tags">${(d.Specialty||'').split(',').slice(0,3).map(t=>`<span class="tag">${escapeHtml(t.trim())}</span>`).join('')}</div>
+          <div class="card-actions">
+            ${formatUrl(d.Website) ? `<a href="${formatUrl(d.Website)}" target="_blank" class="visit-btn">🌐 Visit Website</a>` : '<span style="color:var(--text-muted)">No website</span>'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Pagination
+    const pager = el('pager'); pager.innerHTML='';
+    if(totalPages > 1) {
+      const createBtn = (label, page, cls='') => {
+        const b = document.createElement('button'); 
+        b.className='page-btn '+cls; 
+        b.innerText=label;
+        b.onclick = () => { currentPage = page; render(); };
+        return b;
+      };
+      if(currentPage > 1) pager.appendChild(createBtn('‹ Prev', currentPage-1));
+      for(let p=Math.max(1,currentPage-2); p<=Math.min(totalPages,currentPage+2); p++) {
+        pager.appendChild(createBtn(p, p, p===currentPage ? 'active' : ''));
+      }
+      if(currentPage < totalPages) pager.appendChild(createBtn('Next ›', currentPage+1));
+    }
+  }
+
+  function exportCSV() {
+    if(!filtered.length) { alert('No entries to export'); return; }
+    const rows = [
+      ['Firm','Specialty','Area','Website'],
+      ...filtered.map(r => [r.Firm, r.Specialty, r.Area, r.Website])
+    ];
+    const csv = rows.map(r => r.map(cell => `"${(cell||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); 
+    a.href = url; 
+    a.download = 'hyderabad_architects.csv'; 
+    document.body.appendChild(a); 
+    a.click(); 
+    a.remove(); 
+    URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(s) { return (s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+  function escapeAttr(s) { return (s||'').replaceAll('"','%22'); }
+  
+  function formatUrl(url) {
+    if (!url || url === '#' || url.toLowerCase() === 'no website' || url.toLowerCase() === 'n/a' || url.toLowerCase() === 'na' || url.trim() === '') return null;
+    
+    url = url.toString().trim();
+    
+    // Remove common prefixes that aren't URLs
+    if (url.toLowerCase().startsWith('website:')) url = url.substring(8).trim();
+    if (url.toLowerCase().startsWith('web:')) url = url.substring(4).trim();
+    
+    // Check if already has protocol
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      return url;
+    }
+    
+    // Add https:// to www. domains
+    if (url.startsWith('www.')) {
+      return 'https://' + url;
+    }
+    
+    // Add https:// to domains (must contain at least one dot and no spaces)
+    if (url.includes('.') && !url.includes(' ') && url.length > 3) {
+      return 'https://' + url;
+    }
+    
+    // If it looks like a domain without www, add it
+    if (/^[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]*\.[a-zA-Z]{2,}$/.test(url)) {
+      return 'https://' + url;
+    }
+    
+    return null;
+  }
+
+  // Event listeners
+  el('txtSearch').addEventListener('input', applyFilters);
+  el('btnClear').addEventListener('click', () => {
+    [
+      ...el('areas').querySelectorAll('.chip.selected'), 
+      ...el('specialties').querySelectorAll('.chip.selected'),
+      ...(el('mobileAreas') ? el('mobileAreas').querySelectorAll('.chip.selected') : []),
+      ...(el('mobileSpecialties') ? el('mobileSpecialities').querySelectorAll('.chip.selected') : [])
+    ].forEach(n=>n.classList.remove('selected'));
+    el('txtSearch').value = ''; 
+    el('sortBy').value='firm_asc';
+    applyFilters();
+  });
+  el('viewMode').addEventListener('change', render);
+  el('sortBy').addEventListener('change', render);
+  el('perPage').addEventListener('change', () => { currentPage=1; render(); });
+  el('btnExport').addEventListener('click', exportCSV);
+
+  // Add collapsible functionality
+  el('areasTitle').onclick = () => {
+    el('areasTitle').classList.toggle('collapsed');
+    el('areas').classList.toggle('collapsed');
+  };
+  
+  el('specsTitle').onclick = () => {
+    el('specsTitle').classList.toggle('collapsed');
+    el('specialties').classList.toggle('collapsed');
+  };
+
+  // Theme toggle functionality
+  function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    el('themeToggle').innerHTML = newTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  }
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  
+  // Theme toggle event
+  el('themeToggle').addEventListener('click', toggleTheme);
+  el('themeToggle').innerHTML = savedTheme === 'dark' ? '☀️ Light' : '🌙 Dark';
+
+  // Initialize
+  fetchData();
+</script>
+</body>
+</html>
